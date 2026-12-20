@@ -133,7 +133,7 @@ def df_value_counts(user_df, num_cols_to_display):
     # Get a list of all column names
     for column in user_df.columns:
         print(f"\nValue Counts for: {column}")
-        
+
         # Use value_counts() to show the frequency of the top 5 values
         # You can customize this based on the column's Dtype
         if user_df[column].dtype in ['object', 'category']:
@@ -475,9 +475,9 @@ for i in range(NUM_ROWS + 1): # Include header row
         # BOLDING THE MIDDLE LINE (Row 5 is the first row of the US group)
         if i == NON_US_ROWS + 1: # Row 5 (index 4) is the start of US data
              # Set a thicker top border for all cells in the US group
-             cell.set_linewidth(3.0)
+            cell.set_linewidth(3.0)
         else:
-             cell.set_linewidth(1.0)
+            cell.set_linewidth(1.0)
              
 # Merge (Span) the Residency cells:
 # Merge Non-US cells (Rows 1 to 4)
@@ -612,10 +612,10 @@ for i in range(1, NUM_ROWS + 1): # Start at row 1 (the first data row), end at N
             # 3. Defensive styling for the left border (to support merging if you re-enable it)
             if j == 0 and i > 1 and i != US_GROUP_START_ROW_INDEX:
                  # Try to set the left edge to 0.0 linewidth to hide it.
-                 if hasattr(cell, '_edge_artists') and 'left' in cell._edge_artists:
-                     cell._edge_artists['left'].set_linewidth(0.0)
+                if hasattr(cell, '_edge_artists') and 'left' in cell._edge_artists:
+                    cell._edge_artists['left'].set_linewidth(0.0)
                  # Fallback - just set the cell's left edge color to the background color (a hack)
-                 cell.set_edgecolor('white') 
+                cell.set_edgecolor('white') 
             
             # Ensure the right, left, and bottom edges for the US_GROUP_START_ROW are default
             # We don't need to explicitly set bottom/left/right to 1.0 because we already set 
@@ -883,7 +883,7 @@ margin_of_error = t_score * std_err
 lower_bound = mean_salary - margin_of_error
 upper_bound = mean_salary + margin_of_error
 
-print(f"\n--- 95% Confidence Interval for Mean Salary ---")
+print("\n--- 95% Confidence Interval for Mean Salary ---")
 print(f"Sample Mean: ${mean_salary:,.2f}")
 print(f"Margin of Error (ME): ${margin_of_error:,.2f}")
 print(f"Confidence Interval (CI): (${lower_bound:,.2f}, ${upper_bound:,.2f})")
@@ -1114,7 +1114,7 @@ def compare_multiindex_data(series: pd.Series, numerator_level: str, denominator
     
     # Drop the level name for cleaner printing if it was automatically set
     if difference.index.names[0] is None:
-         difference.index.names = [None, None] # Clean up unnamed levels
+        difference.index.names = [None, None] # Clean up unnamed levels
 
     formatted_output = difference.apply(lambda x: f"{x:.2%}")
     
